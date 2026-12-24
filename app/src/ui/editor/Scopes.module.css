@@ -1,0 +1,16 @@
+.scopes {
+  position: absolute; right: var(--ff-space-3); bottom: var(--ff-space-3); z-index: 2;
+  display: flex; flex-direction: column; gap: var(--ff-space-1); padding: var(--ff-space-2);
+  border: 1px solid var(--ff-line); border-radius: var(--ff-radius-md); background: var(--ff-surface-1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.header { display: flex; align-items: center; justify-content: space-between; gap: var(--ff-space-2); }
+.modes { display: flex; gap: 2px; }
+.modes button {
+  height: 24px; padding: 0 var(--ff-space-2); border: 0; border-radius: var(--ff-radius-xs); background: transparent;
+  color: var(--ff-text-3); font: inherit; font-size: var(--ff-text-xs); cursor: pointer;
+}
+.modes button:hover { color: var(--ff-text); background: var(--ff-surface-3); }
+.modes button[aria-checked='true'] { color: var(--ff-text); background: var(--ff-surface-3); }
+.modes button:focus-visible { outline: 2px solid var(--ff-heat); outline-offset: 1px; }
+.canvas { display: block; width: 288px; height: 160px; border-radius: var(--ff-radius-xs); background: var(--ff-canvas); --scope-grid: rgba(255, 255, 255, 0.14); }

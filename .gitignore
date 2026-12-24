@@ -1,0 +1,13 @@
+node_modules/
+app/out/
+app/dist/
+app/tests/output/
+app/tests/fixtures/generated/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.claude/settings.local.json
+app/build/
+app/build-cache/

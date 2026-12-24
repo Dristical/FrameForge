@@ -1,0 +1,205 @@
+.timeline { flex: none; }
+.body { display: flex; flex-direction: column; }
+.toolbar {
+  height: 40px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--ff-space-1);
+  padding: 0 var(--ff-space-2);
+  border-bottom: 1px solid var(--ff-line);
+}
+.divider { width: 1px; height: 18px; background: var(--ff-line); margin: 0 var(--ff-space-1); }
+.zoom { margin-left: auto; display: flex; align-items: center; gap: var(--ff-space-2); color: var(--ff-text-3); }
+.slider {
+  appearance: none;
+  width: 120px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--ff-text-2) var(--fill), var(--ff-surface-3) var(--fill));
+  cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--ff-text);
+  box-shadow: 0 0 0 3px var(--ff-surface-1);
+}
+.slider:focus-visible { outline-offset: 6px; }
+
+.scroller { position: relative; flex: 1; min-height: 0; overflow: auto; }
+.rows { display: flex; min-height: 100%; position: relative; }
+.headers {
+  position: sticky; left: 0; z-index: 6; flex: none;
+  display: flex; flex-direction: column;
+  border-right: 1px solid var(--ff-line);
+  background: var(--ff-surface-1);
+}
+.corner {
+  position: sticky; top: 0; z-index: 7;
+  height: 28px; flex: none;
+  display: flex; align-items: center; gap: var(--ff-space-1);
+  padding: 0 var(--ff-space-2);
+  border-bottom: 1px solid var(--ff-line);
+  background: var(--ff-surface-1);
+}
+.addTrack {
+  display: inline-flex; align-items: center; gap: 3px;
+  height: 20px; padding: 0 var(--ff-space-2);
+  border: 0; border-radius: var(--ff-radius-xs);
+  background: transparent; color: var(--ff-text-3);
+  font: inherit; font-size: var(--ff-text-xs);
+  cursor: pointer;
+}
+.addTrack:hover { background: var(--ff-surface-3); color: var(--ff-text); }
+.trackHeader {
+  display: flex; align-items: center; gap: var(--ff-space-1);
+  padding: 0 var(--ff-space-2) 0 var(--ff-space-3);
+  border-bottom: 1px solid var(--ff-line);
+  color: var(--ff-text-2);
+  font-size: var(--ff-text-sm);
+}
+.trackSwatch { width: 3px; height: 16px; border-radius: 2px; flex: none; margin-right: var(--ff-space-1); }
+.removeTrack { opacity: 0; }
+.trackHeader:hover .removeTrack, .removeTrack:focus-visible { opacity: 1; }
+.content { position: relative; flex: none; }
+
+.ruler {
+  position: sticky; top: 0; z-index: 5;
+  height: 28px;
+  border-bottom: 1px solid var(--ff-line);
+  background: var(--ff-surface-1);
+  cursor: default;
+}
+.tick { position: absolute; bottom: 0; width: 1px; background: var(--ff-line-strong); height: 6px; }
+.tick.major { height: 12px; background: var(--ff-text-3); }
+.tickLabel {
+  position: absolute; top: 4px; transform: translateX(4px);
+  font-size: var(--ff-text-xs); font-stretch: 82%; color: var(--ff-text-3); white-space: nowrap;
+}
+.lane { border-bottom: 1px solid var(--ff-line); background: var(--ff-surface-2); }
+.lane:nth-of-type(even) { background: color-mix(in srgb, var(--ff-surface-2) 70%, var(--ff-surface-1)); }
+.hint {
+  position: absolute; left: 0; right: 0; top: 28px; bottom: 0;
+  display: grid; place-items: center;
+  color: var(--ff-text-3); font-size: var(--ff-text-sm);
+  pointer-events: none;
+}
+.playhead { position: absolute; top: 0; width: 0; pointer-events: none; z-index: 5; }
+.playhead::before {
+  content: ''; position: absolute; top: 0; left: -6px;
+  width: 12px; height: 14px;
+  background: var(--ff-heat);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
+}
+.playhead::after {
+  content: ''; position: absolute; top: 12px; bottom: 0; left: -0.5px; width: 1px;
+  background: var(--ff-heat);
+  box-shadow: 0 0 8px var(--ff-heat-glow);
+}
+
+.trackName { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trackHeader :global(button) { width: 24px; height: 24px; }
+.lane { position: relative; }
+.dimmed { opacity: 0.45; }
+.clip {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  border-radius: var(--ff-radius-xs);
+  background: var(--clip-fill);
+  box-shadow: inset 0 0 0 1px var(--clip-edge);
+  overflow: hidden;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  touch-action: none;
+}
+.clip.selected { box-shadow: inset 0 0 0 2px var(--ff-heat), 0 0 0 2px var(--ff-heat-glow); z-index: 1; }
+.thumbs { position: relative; overflow: hidden; flex: none; }
+.tile { position: absolute; top: 0; bottom: 0; background-repeat: no-repeat; opacity: 0.92; }
+.waveStrip { height: 16px; flex: none; background: rgba(0, 0, 0, 0.28); }
+.waveFull { position: absolute; inset: 14px 0 2px; }
+.clipLabel {
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  max-width: calc(100% - 8px);
+  padding: 0 4px;
+  border-radius: 2px;
+  background: rgba(10, 10, 12, 0.6);
+  color: var(--ff-text);
+  font-size: var(--ff-text-xs);
+  font-stretch: 90%;
+  line-height: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.clipBadge { margin-right: 4px; padding: 0 3px; border-radius: 2px; background: var(--ff-surface-3); color: var(--ff-text-2); }
+
+.dragging { opacity: 0.88; z-index: 2; cursor: grabbing; }
+.handle { position: absolute; top: 0; bottom: 0; width: 8px; z-index: 2; cursor: ew-resize; }
+.handleStart { left: 0; }
+.handleEnd { right: 0; }
+.clip:hover .handle::after, .selected .handle::after {
+  content: ''; position: absolute; top: 30%; bottom: 30%; width: 3px; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.85);
+}
+.handleStart::after { left: 2px; }
+.handleEnd::after { right: 2px; }
+.textBody {
+  display: flex; align-items: center; gap: var(--ff-space-2);
+  height: 100%; padding: 0 var(--ff-space-3);
+  color: var(--ff-text); font-size: var(--ff-text-sm); font-weight: var(--ff-weight-medium);
+  white-space: nowrap; overflow: hidden; pointer-events: none;
+}
+.textBody span { overflow: hidden; text-overflow: ellipsis; }
+.fades { position: absolute; left: 0; top: 0; width: 100%; height: 14px; pointer-events: none; }
+.fades polygon { fill: rgba(10, 10, 12, 0.5); }
+.keyMark {
+  position: absolute; bottom: 4px; width: 7px; height: 7px; margin-left: -3.5px;
+  background: var(--ff-heat); transform: rotate(45deg); pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+.transition {
+  position: absolute; top: 50%; z-index: 3;
+  height: 22px; margin-top: -11px; transform: translateX(-50%);
+  display: grid; place-items: center;
+  border: 0; border-radius: var(--ff-radius-xs);
+  background: rgba(23, 25, 31, 0.9); color: var(--ff-text);
+  box-shadow: inset 0 0 0 1px var(--ff-line-strong);
+  cursor: pointer;
+}
+.transition:hover { box-shadow: inset 0 0 0 1px var(--ff-text-2); }
+.transitionSelected, .transitionSelected:hover { box-shadow: inset 0 0 0 2px var(--ff-heat), 0 0 0 3px var(--ff-heat-glow); color: var(--ff-heat); }
+.transitionDrop { background: var(--ff-heat-glow); outline: 1.5px dashed var(--ff-heat); color: var(--ff-heat); }
+.snapLine { position: absolute; top: 0; width: 1px; margin-left: -0.5px; background: var(--ff-heat); z-index: 4; pointer-events: none; }
+.invalidNote {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 6;
+  padding: 2px var(--ff-space-2); border-radius: var(--ff-radius-xs);
+  background: var(--ff-danger); color: var(--ff-text); font-size: var(--ff-text-xs);
+  pointer-events: none; white-space: nowrap;
+}
+
+/* ---- markers on the ruler */
+.marker {
+  position: absolute; bottom: 0; width: 12px; height: 14px; margin-left: -6px; padding: 0; border: 0;
+  background: var(--marker); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+  cursor: pointer; z-index: 1;
+}
+.marker:hover { filter: brightness(1.2); }
+.markerSelected { outline: none; box-shadow: inset 0 0 0 2px var(--ff-text); }
+.marker:focus-visible { outline: 2px solid var(--ff-text); outline-offset: 1px; clip-path: none; border-radius: var(--ff-radius-xs); }
+
+/* ---- keyframed volume on clips */
+.volumeLine { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.volumeLine polyline { fill: none; stroke: var(--ff-text); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0.85; }
+
+/* Compound clips read as a stack: a second edge peeks out above the clip. */
+.compound { background: linear-gradient(180deg, var(--clip-edge) 0 2px, transparent 2px 4px, var(--clip-fill) 4px); }
+.compoundBody { flex: 1; display: flex; align-items: center; padding: 0 var(--ff-space-2); color: var(--ff-text-2); }
+/* An empty template slot: dashed outline, no picture. */
+.slotClip { background: var(--ff-surface-1); box-shadow: none; outline: 1.5px dashed var(--clip-edge); outline-offset: -1.5px; }
+.slotClip.selected { outline-color: var(--ff-heat); }

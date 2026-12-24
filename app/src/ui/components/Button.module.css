@@ -1,0 +1,49 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ff-space-2);
+  height: var(--ff-control-h);
+  padding: 0 var(--ff-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--ff-radius-sm);
+  font-size: var(--ff-text-md);
+  font-weight: var(--ff-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ff-dur-fast) var(--ff-ease), border-color var(--ff-dur-fast) var(--ff-ease),
+    color var(--ff-dur-fast) var(--ff-ease), box-shadow var(--ff-dur) var(--ff-ease);
+}
+.button:disabled { cursor: not-allowed; opacity: 0.45; }
+.button svg { flex: none; }
+
+.primary {
+  background: var(--ff-heat-gradient);
+  color: var(--ff-text-on-heat);
+  font-weight: var(--ff-weight-bold);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.primary:not(:disabled):hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 4px var(--ff-heat-glow); }
+
+.secondary {
+  background: var(--ff-surface-2);
+  border-color: var(--ff-line-strong);
+}
+.secondary:not(:disabled):hover { background: var(--ff-surface-3); }
+
+.ghost { background: transparent; color: var(--ff-text-2); }
+.ghost:not(:disabled):hover { background: var(--ff-surface-3); color: var(--ff-text); }
+
+.large { height: 36px; padding: 0 var(--ff-space-4); font-size: var(--ff-text-lg); }
+
+.icon { width: var(--ff-control-h); padding: 0; }
+.icon.large { width: 36px; }
+.active { color: var(--ff-heat); background: var(--ff-surface-3); }
+
+/* Disabled primary falls back to a neutral surface so gold always means "you can do this now". */
+.primary:disabled {
+  background: var(--ff-surface-2);
+  color: var(--ff-text-3);
+  box-shadow: inset 0 0 0 1px var(--ff-line);
+  opacity: 1;
+}

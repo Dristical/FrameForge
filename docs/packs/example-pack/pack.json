@@ -1,0 +1,112 @@
+{
+  "format": "frameforge-pack",
+  "formatVersion": 1,
+  "id": "frameforge-example",
+  "name": "FrameForge example pack",
+  "version": "1.0.0",
+  "author": "FrameForge contributors",
+  "licence": "CC0-1.0",
+  "description": "A small pack that shows every kind of item: two animated stickers, a LUT, text styles and looks. Made from scratch for FrameForge.",
+  "items": [
+    {
+      "id": "bounce-star",
+      "type": "sticker",
+      "name": "Bounce star",
+      "file": "stickers/bounce-star.json"
+    },
+    {
+      "id": "pulse-ring",
+      "type": "sticker",
+      "name": "Pulse ring",
+      "file": "stickers/pulse-ring.json"
+    },
+    {
+      "id": "warm-film",
+      "type": "lut",
+      "name": "Warm film",
+      "file": "luts/warm-film.cube"
+    },
+    {
+      "id": "punch-title",
+      "type": "textStyle",
+      "name": "Punch title",
+      "sample": "BIG NEWS",
+      "style": {
+        "font": "anton",
+        "size": 120,
+        "weight": 400,
+        "color": "#FFFFFF",
+        "align": "center",
+        "outlineColor": "#111111",
+        "outlineWidth": 10,
+        "box": false,
+        "boxColor": "#000000",
+        "shadow": true
+      },
+      "animIn": {
+        "type": "pop",
+        "duration": 300000
+      },
+      "animOut": {
+        "type": "fade",
+        "duration": 250000
+      }
+    },
+    {
+      "id": "soft-label",
+      "type": "textStyle",
+      "name": "Soft label",
+      "sample": "note to self",
+      "style": {
+        "font": "caveat",
+        "size": 84,
+        "weight": 600,
+        "color": "#1B1B1F",
+        "align": "center",
+        "outlineColor": "#000000",
+        "outlineWidth": 0,
+        "box": true,
+        "boxColor": "#FFF4D6",
+        "shadow": false
+      },
+      "animIn": {
+        "type": "slideUp",
+        "duration": 350000
+      },
+      "animOut": {
+        "type": "fade",
+        "duration": 250000
+      }
+    },
+    {
+      "id": "cool-morning",
+      "type": "look",
+      "name": "Cool morning",
+      "effects": {
+        "brightness": 0.04,
+        "contrast": 0.08,
+        "saturation": -0.1,
+        "temperature": -0.25,
+        "blur": 0,
+        "vignette": 0.15
+      }
+    },
+    {
+      "id": "golden-hour",
+      "type": "look",
+      "name": "Golden hour",
+      "effects": {
+        "brightness": 0.02,
+        "contrast": 0.1,
+        "saturation": 0.12,
+        "temperature": 0.3,
+        "blur": 0,
+        "vignette": 0.25
+      },
+      "grade": {
+        "highlights": -0.1,
+        "shadows": 0.08
+      }
+    }
+  ]
+}

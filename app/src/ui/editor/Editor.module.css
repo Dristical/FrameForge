@@ -1,0 +1,55 @@
+.editor {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--ff-bg);
+}
+.titlebar {
+  height: var(--ff-titlebar-h);
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--ff-space-3);
+  padding: 0 calc(140px + var(--ff-space-2)) 0 var(--ff-space-2);
+}
+.home {
+  display: flex; align-items: center; gap: var(--ff-space-2);
+  height: 28px; padding: 0 var(--ff-space-2);
+  border: 0; border-radius: var(--ff-radius-sm); background: transparent; cursor: pointer;
+}
+.home:hover { background: var(--ff-surface-2); }
+.projectName { color: var(--ff-text); font-weight: var(--ff-weight-medium); }
+.projectMeta { color: var(--ff-text-3); font-size: var(--ff-text-sm); font-stretch: 82%; }
+.saveState { color: var(--ff-text-3); font-size: var(--ff-text-xs); padding-left: var(--ff-space-2); }
+.spacer { flex: 1; }
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--ff-space-1) var(--ff-space-1);
+}
+.top { flex: 1; min-height: 0; display: flex; }
+.top > section { min-height: 0; }
+.dropOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 10, 12, 0.6);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+.dropCard {
+  display: flex; flex-direction: column; align-items: center; gap: var(--ff-space-3);
+  padding: var(--ff-space-8) var(--ff-space-12);
+  border: 1.5px dashed var(--ff-heat);
+  border-radius: var(--ff-radius-lg);
+  background: var(--ff-surface-1);
+  color: var(--ff-heat);
+  font-size: var(--ff-text-lg);
+  font-weight: var(--ff-weight-medium);
+  box-shadow: var(--ff-shadow-float);
+}

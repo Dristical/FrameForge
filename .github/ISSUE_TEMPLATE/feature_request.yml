@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest something FrameForge should do.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Please check the feature matrix (CAPCUT_FEATURE_MATRIX.md) first. It lists what's planned and what's out of scope, and why.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The video you're making and where FrameForge gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: How do you do it today?
+      description: In FrameForge or another editor.

@@ -1,0 +1,26 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ff-surface-1);
+  border-radius: var(--ff-radius-md);
+  overflow: hidden;
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--ff-space-2);
+  height: 36px;
+  padding: 0 var(--ff-space-2) 0 var(--ff-space-3);
+  border-bottom: 1px solid var(--ff-line);
+  flex: none;
+}
+.title {
+  margin: 0;
+  font-size: var(--ff-text-md);
+  font-weight: var(--ff-weight-medium);
+  color: var(--ff-text);
+}
+.actions { margin-left: auto; display: flex; align-items: center; gap: var(--ff-space-1); }
+.body { flex: 1; min-height: 0; overflow: auto; }

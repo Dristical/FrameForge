@@ -1,0 +1,100 @@
+/*
+ * FrameForge design tokens. Single source of truth for colour, type, spacing, radius, motion.
+ * Documented in docs/design/design-system.md. Never hard-code these values in components.
+ */
+:root {
+  /* Surfaces: graphite, slightly blue so footage colours read neutral against it */
+  --ff-bg: #121318;           /* app background, behind panels */
+  --ff-surface-1: #17191f;    /* panels */
+  --ff-surface-2: #1e2028;    /* raised: inputs, cards, timeline tracks */
+  --ff-surface-3: #262935;    /* hover / pressed */
+  --ff-line: #2a2d38;         /* hairlines between regions */
+  --ff-line-strong: #383c4a;  /* control outlines */
+  --ff-canvas: #0a0a0c;       /* behind the preview frame: true dark so the image pops */
+
+  /* Text */
+  --ff-text: #eceef3;
+  --ff-text-2: #a2a7b6;
+  --ff-text-3: #6c7182;
+  --ff-text-on-heat: #1b1305;
+
+  /* Heat: molten gold. The one accent. Used for playhead, focus, primary action, selection. */
+  --ff-heat: #f4b740;
+  --ff-heat-hi: #ffd27a;
+  --ff-heat-lo: #c98a1c;
+  --ff-heat-glow: rgba(244, 183, 64, 0.22);
+  --ff-heat-gradient: linear-gradient(135deg, #ffd27a 0%, #f4b740 45%, #e0861f 100%);
+
+  /* Clip identities on the timeline (muted fills, brighter edges) */
+  --ff-clip-video: #3d63a8;
+  --ff-clip-video-edge: #6f95dc;
+  --ff-clip-audio: #2b7f6a;
+  --ff-clip-audio-edge: #4fc2a2;
+  --ff-clip-text: #7a4f9e;
+  --ff-clip-text-edge: #b487db;
+  --ff-clip-image: #5a6275;
+  --ff-clip-image-edge: #8d96ad;
+  --ff-clip-caption: #8a6a2c;
+  --ff-clip-caption-edge: #d9b25e;
+  --ff-clip-compound: #4a5470;
+  --ff-clip-compound-edge: #9aa8d0;
+
+  /* Status */
+  --ff-danger: #ef5d5d;
+  --ff-success: #46c07e;
+  --ff-warning: #f4b740;
+
+  /* Type */
+  --ff-font: 'Instrument Sans Variable', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --ff-text-xs: 11px;
+  --ff-text-sm: 12px;
+  --ff-text-md: 13px;   /* base UI size */
+  --ff-text-lg: 15px;
+  --ff-text-xl: 20px;
+  --ff-text-2xl: 28px;
+  --ff-text-3xl: 40px;
+  --ff-weight-regular: 420;
+  --ff-weight-medium: 540;
+  --ff-weight-bold: 660;
+  --ff-width-condensed: 82;  /* font-stretch % for timeline labels & timecode */
+
+  /* Spacing: 4px grid */
+  --ff-space-1: 4px;
+  --ff-space-2: 8px;
+  --ff-space-3: 12px;
+  --ff-space-4: 16px;
+  --ff-space-5: 20px;
+  --ff-space-6: 24px;
+  --ff-space-8: 32px;
+  --ff-space-10: 40px;
+  --ff-space-12: 48px;
+
+  /* Radius: small for controls, larger only for floating surfaces */
+  --ff-radius-xs: 3px;   /* clips, chips */
+  --ff-radius-sm: 5px;   /* buttons, inputs */
+  --ff-radius-md: 8px;   /* panels */
+  --ff-radius-lg: 14px;  /* dialogs, start-screen frames */
+
+  /* Elevation (only for floating layers) */
+  --ff-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+
+  /* Motion */
+  --ff-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ff-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ff-dur-fast: 120ms;
+  --ff-dur: 200ms;
+  --ff-dur-slow: 360ms;
+
+  /* Layout */
+  --ff-titlebar-h: 40px;
+  --ff-rail-w: 56px;
+  --ff-control-h: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ff-dur-fast: 0ms;
+    --ff-dur: 0ms;
+    --ff-dur-slow: 0ms;
+  }
+}

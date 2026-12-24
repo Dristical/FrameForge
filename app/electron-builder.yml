@@ -1,0 +1,52 @@
+# Windows installer. Build with `npm run dist` (stages FFmpeg and the icon first).
+appId: FrameForge.Editor
+productName: FrameForge
+copyright: Copyright © 2026 FrameForge contributors. Licensed under the GNU GPL v3 or later.
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  # The renderer is bundled by Vite into out/renderer: its packages aren't needed at runtime.
+  - "!node_modules/{react,react-dom,lucide-react,lottie-web,mediabunny,zustand}/**"
+  - "!node_modules/{@fontsource,@fontsource-variable}/**"
+  # onnxruntime ships binaries for every platform; keep only Windows x64.
+  - "!node_modules/onnxruntime-node/bin/napi-v*/{darwin,linux}/**"
+  - "!node_modules/onnxruntime-node/bin/napi-v*/win32/arm64/**"
+  - "!node_modules/{@types,scheduler}/**"
+  - "!**/*.{md,map,ts,tsx}"
+# The UI is English; Chromium's other locales add ~45 MB.
+electronLanguages: [en-US]
+asarUnpack:
+  - node_modules/onnxruntime-node/**
+extraResources:
+  - from: build/ffmpeg
+    to: ffmpeg
+  - from: ../LICENSE
+    to: LICENSE.txt
+  - from: ../THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
+  - from: build/THIRD_PARTY_LICENSES.txt
+    to: THIRD_PARTY_LICENSES.txt
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  # Unsigned for v0.1 (decided December 2026); SmartScreen shows "unknown publisher".
+  signAndEditExecutable: true
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: FrameForge
+  license: ../LICENSE
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  artifactName: FrameForge-Setup-${version}.exe
+  deleteAppDataOnUninstall: false
+# No .ffproj file association yet: the app doesn't open a project passed on the command line.
+publish: null

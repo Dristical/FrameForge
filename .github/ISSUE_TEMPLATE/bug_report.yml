@@ -1,0 +1,55 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Please check the open issues first in case it's already known.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. New Vertical project
+        2. Import a 4K HEVC clip
+        3. Press Space
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: FrameForge version
+      description: Shown in Settings → Apps, or the installer's file name.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card
+      description: Helps with playback and export problems.
+      placeholder: NVIDIA GeForce RTX 3060
+  - type: textarea
+    id: media
+    attributes:
+      label: Media details
+      description: For import, playback or export problems, the format of the file (e.g. H.264 MP4 1080p 30 fps, from a phone or camera). Please don't attach private footage.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, error messages, or whether it happens every time.

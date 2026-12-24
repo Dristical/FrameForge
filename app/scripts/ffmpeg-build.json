@@ -1,0 +1,7 @@
+{
+  "comment": "The FFmpeg build bundled in the Windows installer: Gyan's full shared build (GPL-3.0, like FrameForge; includes the whisper filter used for auto captions). Release tags on GyanD/codexffmpeg are permanent. To move to a newer release: node scripts/fetch-ffmpeg.ts --latest",
+  "version": "9.1",
+  "release": "9.1",
+  "asset": "ffmpeg-9.1-full_build-shared.zip",
+  "sha256": "d010a19b78d5eae62dca8d4c7f195acd56dae8ed6fb85f72821edd9437da2898"
+}

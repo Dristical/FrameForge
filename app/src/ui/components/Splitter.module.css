@@ -1,0 +1,14 @@
+.x, .y { position: relative; flex: none; z-index: 2; }
+.x { width: 6px; cursor: col-resize; }
+.y { height: 6px; cursor: row-resize; }
+.x::after, .y::after {
+  content: '';
+  position: absolute;
+  border-radius: 2px;
+  background: transparent;
+  transition: background-color var(--ff-dur) var(--ff-ease);
+}
+.x::after { inset: 30% 2px; }
+.y::after { inset: 2px 40%; }
+.x:hover::after, .y:hover::after, .x:focus-visible::after, .y:focus-visible::after { background: var(--ff-heat); }
+.x:focus-visible, .y:focus-visible { outline: none; }

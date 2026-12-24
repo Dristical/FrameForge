@@ -1,0 +1,29 @@
+.panel { height: 100%; overflow: auto; padding: var(--ff-space-3); display: flex; flex-direction: column; gap: var(--ff-space-4); }
+.lead { margin: 0; color: var(--ff-text-3); font-size: var(--ff-text-sm); line-height: 1.45; }
+.tool { display: flex; flex-direction: column; gap: var(--ff-space-2); padding-top: var(--ff-space-3); border-top: 1px solid var(--ff-line); }
+.heading {
+  display: flex; align-items: center; gap: var(--ff-space-2); margin: 0;
+  font-size: var(--ff-text-sm); font-weight: var(--ff-weight-bold); color: var(--ff-text);
+}
+
+.progress { height: 6px; border-radius: var(--ff-radius-xs); background: var(--ff-surface-3); overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--ff-heat); transition: width var(--ff-dur-fast) var(--ff-ease); }
+
+.group { display: flex; flex-direction: column; gap: var(--ff-space-1); }
+.groupTitle { margin: var(--ff-space-1) 0 0; font-size: var(--ff-text-xs); font-weight: var(--ff-weight-medium); color: var(--ff-text-2); }
+.models { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--ff-space-1); }
+.model { display: flex; align-items: center; gap: var(--ff-space-2); padding: var(--ff-space-2); border-radius: var(--ff-radius-sm); background: var(--ff-surface-2); }
+.modelText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ff-space-1); }
+.modelName { font-size: var(--ff-text-sm); color: var(--ff-text); }
+.modelMeta { font-size: var(--ff-text-xs); color: var(--ff-text-3); line-height: 1.35; }
+.modelError { font-size: var(--ff-text-xs); color: var(--ff-danger); }
+.iconAction {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px;
+  border: 1px solid var(--ff-line); border-radius: var(--ff-radius-sm); background: transparent; color: var(--ff-text-2); cursor: pointer;
+}
+.iconAction:hover { background: var(--ff-surface-3); color: var(--ff-text); }
+.iconAction:focus-visible { outline: 2px solid var(--ff-heat); outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .progress span { transition: none; }
+}
