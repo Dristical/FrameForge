@@ -6,7 +6,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-// @ts-expect-error -- Node runs this file directly (type stripping), which needs the .ts extension.
 import { MODELS, fileUrl } from '../src/shared/models.ts';
 
 const dir = process.env.FRAMEFORGE_MODEL_DIR;

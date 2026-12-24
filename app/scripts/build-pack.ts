@@ -4,7 +4,6 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { zipSync, type Zippable } from 'fflate';
-// @ts-expect-error -- Node runs this file directly (type stripping), which needs the .ts extension.
 import { ALLOWED_PACK_EXTENSIONS, PACK_EXTENSION, PACK_LIMITS, manifestProblem, packManifestSchema } from '../src/shared/packs.ts';
 
 const [src, outArg] = process.argv.slice(2);

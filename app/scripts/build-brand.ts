@@ -17,7 +17,7 @@ mkdirSync(out, { recursive: true });
 const C = {
   bg: '#121318', surface: '#1E2028', line: '#383C4A', text: '#ECEEF3', text2: '#A2A7B6', text3: '#6C7182',
   heatHi: '#FFD27A', heat: '#F4B740', heatLo: '#E0861F', ink: '#121318', paper: '#F5F5F2',
-  video: ['#3D63A8', '#6F95DC'], audio: ['#2B7F6A', '#4FC2A2'], text_: ['#7A4F9E', '#B487DB'], caption: ['#8A6A2C', '#D9B25E'],
+  video: ['#3D63A8', '#6F95DC'], audio: ['#2B7F6A', '#4FC2A2'], titleText: ['#7A4F9E', '#B487DB'], caption: ['#8A6A2C', '#D9B25E'],
 };
 const fontB64 = readFileSync(join(appDir, 'node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wdth-normal.woff2')).toString('base64');
 const fontFace = `@font-face{font-family:'Instrument Sans';src:url(data:font/woff2;base64,${fontB64}) format('woff2');font-weight:400 700;font-stretch:75% 100%}`;
@@ -113,7 +113,7 @@ for (const name of ['lockup-horizontal-on-dark', 'lockup-horizontal-on-light', '
 function rand(seed: number) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
 function timeline(width: number, height: number, playhead: number, seed = 7): string {
   const r = rand(seed), rows = [
-    { colors: C.caption, h: 0.2 }, { colors: C.text_, h: 0.22 }, { colors: C.video, h: 0.3 }, { colors: C.audio, h: 0.28 },
+    { colors: C.caption, h: 0.2 }, { colors: C.titleText, h: 0.22 }, { colors: C.video, h: 0.3 }, { colors: C.audio, h: 0.28 },
   ];
   const gap = height * 0.04;
   let y = 0, body = '';

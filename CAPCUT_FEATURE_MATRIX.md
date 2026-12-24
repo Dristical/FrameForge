@@ -235,7 +235,8 @@ ends with typecheck, lint, unit and E2E tests passing and this matrix updated.
 | ✅ 9 | Library and extensibility | Asset-pack format and manager · MP3 audio export · Lottie stickers · user LUTs, fonts, stickers, presets · templates · compound clips · scopes · contributor guide for packs |
 | ✅ 10 | Claude Code skill | `.claude/skills/frameforge-development` (rules, code map, recipes, pitfalls), tested on two real tasks · install guide in `docs/dev/claude-code-skill.md` |
 | ✅ 11 | Docs and release builds | README, user guide, CONTRIBUTING, SECURITY · issue and PR templates · Windows installer with bundled FFmpeg, tested by installing it and running the E2E suite against the installed app · draft-release CI workflow (runs once the repository is on GitHub) |
-| 12–13 | Launch track | Brand assets and promo videos, social and Reddit kit (the original Phases 8–9) |
+| ✅ 12 | Brand and guide video | Logo set, lockups, social images and brand guide (`brand/`) · a 92-second step-by-step guide video (download from GitHub, install, first edit) built from real captures |
+| 13 | Launch kit | Social posts, Reddit campaign (each community's rules checked first), marketing strategy, two-week content calendar |
 
 ### Licensing guardrails for new features
 

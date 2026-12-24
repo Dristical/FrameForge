@@ -24,6 +24,9 @@ that suggests your product or build is the official one.
 | `social/x-header-1500x500.png` | X / Twitter header (the profile photo covers the bottom left) |
 | `social/youtube-banner-2560x1440.png` | YouTube channel banner (text inside the 1546 × 423 safe area) |
 
+`videos/guide-script.md` is the step-by-step guide video (download from GitHub, install, first edit): its script, what's
+captured and how to rebuild it. The video itself is attached to the GitHub release rather than kept in git.
+
 The SVG lockups embed Instrument Sans (SIL OFL 1.1), so they look right without the font installed.
 
 ## Using the logo
