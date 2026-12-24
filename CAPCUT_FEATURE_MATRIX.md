@@ -236,7 +236,7 @@ ends with typecheck, lint, unit and E2E tests passing and this matrix updated.
 | ✅ 10 | Claude Code skill | `.claude/skills/frameforge-development` (rules, code map, recipes, pitfalls), tested on two real tasks · install guide in `docs/dev/claude-code-skill.md` |
 | ✅ 11 | Docs and release builds | README, user guide, CONTRIBUTING, SECURITY · issue and PR templates · Windows installer with bundled FFmpeg, tested by installing it and running the E2E suite against the installed app · draft-release CI workflow (runs once the repository is on GitHub) |
 | ✅ 12 | Brand and guide video | Logo set, lockups, social images and brand guide (`brand/`) · a 92-second step-by-step guide video (download from GitHub, install, first edit) built from real captures |
-| 13 | Launch kit | Social posts, Reddit campaign (each community's rules checked first), marketing strategy, two-week content calendar |
+| ✅ 13 | Launch kit (drafts) | `marketing/`: strategy, Reddit plan with each community's rules and which to skip, social post drafts, two-week calendar. Nothing posted; the owner publishes. |
 
 ### Licensing guardrails for new features
 
