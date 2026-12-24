@@ -71,6 +71,8 @@ FrameForge is described as what it is. Use these:
 
 - "A free, open-source video editor for Windows, made for TikTok, Reels and Shorts."
 - "A free, open-source CapCut alternative for Windows." (naming CapCut for comparison is fine)
+- "Someone just open-sourced a free CapCut alternative." (the hook for short videos: true, because
+  the thing open-sourced is an *alternative*; pair it with "not affiliated with CapCut" on screen)
 - "No watermark, no subscription, no account. Your footage stays on your PC."
 - "Auto captions, voice-over, background removal and more run locally with open AI models."
 

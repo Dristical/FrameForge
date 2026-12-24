@@ -4,6 +4,10 @@ Drafts only. The owner posts by hand from their own account.
 
 ## How the rules were checked, and what that means
 
+**Account age:** many of these communities only accept posts from accounts older than a set age
+(the owner reports a one-year minimum) or above a karma threshold. If the account doesn't qualify,
+skip Reddit entirely; the calendar's Reddit days then go to the short videos instead.
+
 Reddit blocks automated access, so I couldn't read the subreddits' rule pages directly. What's
 below comes from news coverage and public mirrors of the sidebars (sources at the end). **Before
 each post, open `reddit.com/r/<name>/about/rules`, read the pinned posts, and confirm the post
@@ -19,7 +23,7 @@ fits.** Rules change: r/opensource changed its rules in October 2026.
 | r/software | General software discussion. | Rules not verified; may restrict self-promotion. | Check rules. If allowed, post 3. |
 | r/windows, r/Windows11 | Windows users. Some Windows subs restrict self-promotion to threads. | Rules not verified. | Check rules. If allowed, post 3 (tightened for Windows). |
 | r/NewTubers, r/youtubers, r/TikTokCreators | Creators; usually self-promotion only in designated threads. | Rules not verified. | Only in a designated promotion/tools thread, if one exists. Post 4. |
-| r/freesoftware | Free-software (GPL) community. | Rules not verified. | Check rules and any AI policy. If allowed, post 5. |
+| r/freesoftware | Its bot requires the repo, the FSF licence, a licence link and whether AI was used, and asks readers to report posts about AI-built software. | **Seen first-hand (the owner's post, Dec 2026). FrameForge doesn't qualify.** | **Don't post.** If a post is already up, answer the bot truthfully or delete it. |
 
 For every community:
 - **Check for an AI-project rule.** If there is one and FrameForge falls under it, don't post.
@@ -93,7 +97,7 @@ For every community:
 > auto captions that run on your own PC, export presets for TikTok/Reels/Shorts, no watermark and
 > no account. It's new (0.1.0), so tell me what breaks. https://github.com/Dristical/FrameForge
 
-## Post 5: r/freesoftware (if allowed)
+## Post 5: r/freesoftware (not used: AI-built software is removed there)
 
 **Title:** FrameForge: a GPL-3.0 video editor for Windows with local, open-model AI tools
 

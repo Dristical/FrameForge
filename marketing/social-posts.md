@@ -107,8 +107,19 @@ title step. Times come from the assembly log. YouTube only turns timestamps into
 
 ## Short vertical videos (TikTok, Reels, Shorts)
 
-Make these *in FrameForge* with real footage: the editing is the demo. None exist yet; each is a
-calendar task, not a finished asset.
+Three are ready: `FrameForge-short-captions.mp4`, `-silence.mp4` and `-export.mp4` on the v0.1.0
+release (16 s, 1080×1920). Each opens on the hook "Someone just open-sourced a free CapCut
+alternative", shows one feature recorded in the real app, and ends on the download card. S2 and
+S5 aren't made yet; make them *in FrameForge* with real footage.
+
+| Ready file | Caption |
+|---|---|
+| captions | Someone just open-sourced a free CapCut alternative 👀 Type a script, get a voice-over and word-by-word captions, all on your own PC. Free on GitHub: github.com/Dristical/FrameForge |
+| silence | Someone just open-sourced a free CapCut alternative. One click cuts the pauses out of your clip. Free, no watermark: github.com/Dristical/FrameForge |
+| export | Someone just open-sourced a free CapCut alternative. Export for TikTok, Reels or Shorts with no watermark, ever. github.com/Dristical/FrameForge |
+
+On TikTok and Instagram, links in captions aren't clickable; put the repo link in your bio.
+Add #videoediting #capcutalternative #opensource #windows if you use hashtags.
 
 | # | Idea (15–30 s) | Caption |
 |---|---|---|

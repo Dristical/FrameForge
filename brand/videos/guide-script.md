@@ -38,3 +38,16 @@ From `app/`, after `npm run dist` (needs FFmpeg on PATH and the Kokoro model fro
    Uninstall FrameForge afterwards (Settings → Apps).
 5. `FRAMEFORGE_MODEL_DIR=… node scripts/promo/narrate.ts`: narration from `scripts/promo/guide.ts`.
 6. `node scripts/promo/assemble.ts`: writes `frameforge-guide.mp4`.
+
+## The vertical shorts
+
+Three 16-second 1080×1920 shorts open on "Someone just open-sourced a free CapCut alternative"
+and each show one feature recorded in the real app: auto captions from a typed voice-over,
+Remove silences, and an export (the last shot is the exported file itself). From `app/`, after
+`npm run build`, `make-media.ts`, and with `FRAMEFORGE_MODEL_DIR` set:
+
+1. `node scripts/promo/make-speech.ts`: a talking clip with pauses (local voice).
+2. `node scripts/promo/record-shorts.ts captions`, then `silence`, then `export`.
+3. Encode each recording: in `build-cache/promo/shorts/<name>/`,
+   `ffmpeg -f concat -safe 0 -i frames.txt -r 30 -vf scale=2560:1600,format=yuv420p -c:v libx264 -crf 14 rec.mp4`.
+4. `node scripts/promo/assemble-shorts.ts`: writes `frameforge-short-{captions,silence,export}.mp4`.
