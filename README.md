@@ -1,5 +1,7 @@
 # FrameForge
 
+![FrameForge: the free video editor for TikTok, Reels and Shorts](brand/social/readme-banner-1600x500.png)
+
 A free, open-source video editor for Windows, made for short-form video: TikTok, Reels and
 Shorts. A CapCut alternative with no account, no watermark and no subscription, and your footage
 never leaves your computer.
