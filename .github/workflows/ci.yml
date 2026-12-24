@@ -22,9 +22,18 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: app/package-lock.json
-      - name: Install FFmpeg
-        run: choco install ffmpeg -y --no-progress
+      # Tests use the same pinned FFmpeg build the installer ships (scripts/ffmpeg-build.json),
+      # which includes the whisper filter that auto captions need.
+      - uses: actions/cache@v4
+        with:
+          path: app/build-cache
+          key: ffmpeg-${{ hashFiles('app/scripts/ffmpeg-build.json') }}
       - run: npm ci
+      - name: Fetch the pinned FFmpeg and put it on PATH
+        shell: pwsh
+        run: |
+          node scripts/fetch-ffmpeg.ts
+          Add-Content $env:GITHUB_PATH (Resolve-Path build/ffmpeg).Path
       - name: Generate test media
         run: npm run fixtures
       - run: npm run typecheck

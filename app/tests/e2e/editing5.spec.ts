@@ -158,6 +158,8 @@ test('the FFmpeg fallback renders an intermediate and re-encodes it (forced)', a
 });
 
 test('4K 60 fps H.264 export', async () => {
+  // Without a GPU (e.g. CI runners) 420 frames of 4K are rendered and encoded in software.
+  test.setTimeout(660_000);
   await page.keyboard.press('Alt+x'); // clear in/out: export the whole 7 s timeline
   await page.keyboard.press('Control+e');
   await exportDialog().getByRole('radio', { name: /YouTube 4K/ }).click();
@@ -169,7 +171,7 @@ test('4K 60 fps H.264 export', async () => {
   await mockSaveDialog(app, file);
   const started = Date.now();
   await exportBtn.click();
-  await expect(exportDialog().getByText(/Export finished/)).toBeVisible({ timeout: 300_000 });
+  await expect(exportDialog().getByText(/Export finished/)).toBeVisible({ timeout: 600_000 });
   console.log(`[4k60] 7 s timeline exported in ${((Date.now() - started) / 1000).toFixed(1)} s`);
   await exportDialog().getByRole('button', { name: 'Done' }).click();
   const info = probe(file);

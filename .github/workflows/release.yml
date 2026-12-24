@@ -39,23 +39,24 @@ jobs:
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
           if ("v$version" -ne "${{ github.ref_name }}") { throw "Tag ${{ github.ref_name }} doesn't match package.json version $version" }
 
-      # FFmpeg on PATH is for the tests and test media; the installer bundles its own (below).
-      - name: Install FFmpeg
-        run: choco install ffmpeg -y --no-progress
-
+      # Tests use the same pinned FFmpeg build the installer ships (scripts/ffmpeg-build.json),
+      # which includes the whisper filter that auto captions need.
+      - uses: actions/cache@v4
+        with:
+          path: app/build-cache
+          key: ffmpeg-${{ hashFiles('app/scripts/ffmpeg-build.json') }}
       - run: npm ci
+      - name: Fetch the pinned FFmpeg and put it on PATH
+        shell: pwsh
+        run: |
+          node scripts/fetch-ffmpeg.ts
+          Add-Content $env:GITHUB_PATH (Resolve-Path build/ffmpeg).Path
       - name: Generate test media
         run: npm run fixtures
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
       - run: npm run test:e2e
-
-      # The pinned FFmpeg build (scripts/ffmpeg-build.json), cached between runs.
-      - uses: actions/cache@v4
-        with:
-          path: app/build-cache
-          key: ffmpeg-${{ hashFiles('app/scripts/ffmpeg-build.json') }}
 
       - name: Build the installer
         run: npm run dist

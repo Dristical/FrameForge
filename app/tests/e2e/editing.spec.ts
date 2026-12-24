@@ -120,7 +120,15 @@ test('proxy generation produces an editing-friendly file and preview keeps worki
     const hevc = Object.values(editor.getState().doc.project.assets).find((a) => a.name.startsWith('hevc'))!;
     await window.frameforge.requestMediaJob(hevc.id, 'proxy');
   });
-  await expect(card('hevc-1080p30.mp4')).toContainText('Optimizing for preview', { timeout: 10_000 });
+  // A machine that can't decode HEVC (no GPU) already made the proxy on import, so the request
+  // finishes at once. Otherwise the card shows the proxy being made.
+  const decodable = await page.evaluate(() => {
+    type Media = { getState(): { byAsset: Record<string, { decodable?: boolean }> } };
+    const { media, editor } = (window as unknown as { ffStores: { media: Media; editor: { getState(): { doc: { project: { assets: Record<string, { id: string; name: string }> } } } } } }).ffStores;
+    const hevc = Object.values(editor.getState().doc.project.assets).find((a) => a.name.startsWith('hevc'))!;
+    return media.getState().byAsset[hevc.id]?.decodable;
+  });
+  if (decodable !== false) await expect(card('hevc-1080p30.mp4')).toContainText('Optimizing for preview', { timeout: 10_000 });
   await expect.poll(() => {
     const root = join(userData, 'media-cache');
     return existsSync(root) && readdirSync(root).some((d) => existsSync(join(root, d, 'proxy.mp4')));
