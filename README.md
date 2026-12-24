@@ -6,7 +6,7 @@ A free, open-source video editor for Windows, made for short-form video: TikTok,
 Shorts. A CapCut alternative with no account, no watermark and no subscription, and your footage
 never leaves your computer.
 
-**[⬇ Download FrameForge for Windows](https://github.com/Dristical/FrameForge/releases/latest)** · [▶ Watch the 90-second guide](https://github.com/Dristical/FrameForge/releases/download/v0.1.0/FrameForge-guide.mp4)
+**[⬇ Download FrameForge for Windows](https://github.com/Dristical/FrameForge/releases/latest)** · [▶ 90-second guide video (MP4, 16 MB)](https://github.com/Dristical/FrameForge/releases/download/v0.1.0/FrameForge-guide.mp4)
 
 FrameForge is licensed under the [GNU GPL v3](LICENSE). Every feature is free for everyone. There
 is no paid tier.
